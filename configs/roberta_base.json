@@ -1,0 +1,15 @@
+{
+  "text_encoder_name": "roberta-base",
+  "text_encoder_cls_dim": 768,
+  "use_lora": false,
+  "freeze_text_encoder": false,
+  "text_encode_batch_size": 32,
+  "text_max_length": 128,
+  "flat_max_length": 512,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 8,
+  "bf16": false,
+  "fp16": false,
+  "model_save_path": "outputs/roberta_base.pt",
+  "processed_data_path": "outputs/processed.pkl"
+}
