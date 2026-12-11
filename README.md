@@ -50,6 +50,7 @@ sews/
 ├── train.py               # Training loop with dual LR, warmup+cosine, clipping
 ├── evaluate.py            # Evaluation: threshold search, per-class metrics, earliest detection
 ├── inference.py           # Turn-by-turn incremental inference demo
+├── raw_data.zip           # Archive with raw conversations
 ├── requirements.txt
 └── README.md
 ```
@@ -82,10 +83,6 @@ each holding the per-interaction JSON files:
     └── <domain>/<model>/<file>.json
 ```
 
-> **Data availability.** The dataset used in the paper is not publicly released
-> yet; it will be made available in a future update. To run the pipeline in the
-> meantime, supply your own conversations in the structure above.
-
 ### Paths
 
 All paths are configurable in `config.py`, overridable per-run via the CLI flags
@@ -94,7 +91,7 @@ absolute location — set these to wherever your data and outputs should live:
 
 | Field                 | What to put there                                                        |
 |-----------------------|--------------------------------------------------------------------------|
-| `data_dir`            | Root of the raw dataset, containing `safe/` and `compromised/` (above).  |
+| `data_dir`            | Root of the raw dataset, containing `safe/` and `compromised/` (see `raw_data.zip`).  |
 | `processed_data_path` | File where the cached, tokenised dataset is written / read (`*.pkl`).     |
 | `output_dir`          | Directory for run artifacts — checkpoints, metrics, logs.                 |
 | `model_save_path`     | Destination file for the best model checkpoint (`*.pt`).                  |
